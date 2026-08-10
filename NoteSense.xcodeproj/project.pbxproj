@@ -13,6 +13,13 @@
 		FFBACCB72FBFB77D00268CA1 /* CasePaths in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500A52FB24C45005E0E31 /* CasePaths */; };
 		FFBACCB82FBFB77D00268CA1 /* Perception in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500A72FB24C45005E0E31 /* Perception */; };
 		FFBACCB92FBFB77D00268CA1 /* IssueReporting in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500A92FB24C45005E0E31 /* IssueReporting */; };
+		FFBACCC02FBFB77D00268CA1 /* Dependencies in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500B02FB24C45005E0E31 /* Dependencies */; };
+		FFBACCC12FBFB77D00268CA1 /* CasePaths in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500B12FB24C45005E0E31 /* CasePaths */; };
+		FFBACCC22FBFB77D00268CA1 /* Perception in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500B22FB24C45005E0E31 /* Perception */; };
+		FFBACCC32FBFB77D00268CA1 /* IssueReporting in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500B32FB24C45005E0E31 /* IssueReporting */; };
+		FFBACCC42FBFB77D00268CA1 /* DependenciesMacros in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500B42FB24C45005E0E31 /* DependenciesMacros */; };
+		FFBACCC52FBFB77D00268CA1 /* PerceptionCore in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500B52FB24C45005E0E31 /* PerceptionCore */; };
+		FFBACCC62FBFB77D00268CA1 /* ConcurrencyExtras in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500B62FB24C45005E0E31 /* ConcurrencyExtras */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,6 +69,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				FFBACCB42FBFB77D00268CA1 /* ComposableArchitecture in Frameworks */,
+				FFBACCC02FBFB77D00268CA1 /* Dependencies in Frameworks */,
+				FFBACCC42FBFB77D00268CA1 /* DependenciesMacros in Frameworks */,
+				FFBACCC12FBFB77D00268CA1 /* CasePaths in Frameworks */,
+				FFBACCC22FBFB77D00268CA1 /* Perception in Frameworks */,
+				FFBACCC52FBFB77D00268CA1 /* PerceptionCore in Frameworks */,
+				FFBACCC32FBFB77D00268CA1 /* IssueReporting in Frameworks */,
+				FFBACCC62FBFB77D00268CA1 /* ConcurrencyExtras in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -128,6 +142,13 @@
 			name = NoteSense;
 			packageProductDependencies = (
 				FFE500912FB24C45005E0E31 /* ComposableArchitecture */,
+				FFE500B02FB24C45005E0E31 /* Dependencies */,
+				FFE500B12FB24C45005E0E31 /* CasePaths */,
+				FFE500B22FB24C45005E0E31 /* Perception */,
+				FFE500B32FB24C45005E0E31 /* IssueReporting */,
+				FFE500B42FB24C45005E0E31 /* DependenciesMacros */,
+				FFE500B52FB24C45005E0E31 /* PerceptionCore */,
+				FFE500B62FB24C45005E0E31 /* ConcurrencyExtras */,
 			);
 			productName = NoteSense;
 			productReference = FFE500632FB24C43005E0E31 /* NoteSense.app */;
@@ -222,6 +243,7 @@
 				FFE500942FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-case-paths" */,
 				FFE500952FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-perception" */,
 				FFE500962FB24C45005E0E31 /* XCRemoteSwiftPackageReference "xctest-dynamic-overlay" */,
+				FFE500972FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-concurrency-extras" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = FFE500642FB24C43005E0E31 /* Products */;
@@ -617,8 +639,6 @@
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.17.0;
 			};
-			traits = (
-			);
 		};
 		FFE500932FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-dependencies" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -627,8 +647,6 @@
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.12.0;
 			};
-			traits = (
-			);
 		};
 		FFE500942FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-case-paths" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -637,8 +655,6 @@
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.7.0;
 			};
-			traits = (
-			);
 		};
 		FFE500952FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-perception" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -647,8 +663,6 @@
 				kind = upToNextMajorVersion;
 				minimumVersion = 2.0.0;
 			};
-			traits = (
-			);
 		};
 		FFE500962FB24C45005E0E31 /* XCRemoteSwiftPackageReference "xctest-dynamic-overlay" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -657,8 +671,14 @@
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.9.0;
 			};
-			traits = (
-			);
+		};
+		FFE500972FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-concurrency-extras" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-concurrency-extras";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.3.0;
+			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
@@ -692,6 +712,41 @@
 			isa = XCSwiftPackageProductDependency;
 			package = FFE500962FB24C45005E0E31 /* XCRemoteSwiftPackageReference "xctest-dynamic-overlay" */;
 			productName = IssueReporting;
+		};
+		FFE500B02FB24C45005E0E31 /* Dependencies */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FFE500932FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-dependencies" */;
+			productName = Dependencies;
+		};
+		FFE500B12FB24C45005E0E31 /* CasePaths */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FFE500942FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-case-paths" */;
+			productName = CasePaths;
+		};
+		FFE500B22FB24C45005E0E31 /* Perception */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FFE500952FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-perception" */;
+			productName = Perception;
+		};
+		FFE500B32FB24C45005E0E31 /* IssueReporting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FFE500962FB24C45005E0E31 /* XCRemoteSwiftPackageReference "xctest-dynamic-overlay" */;
+			productName = IssueReporting;
+		};
+		FFE500B42FB24C45005E0E31 /* DependenciesMacros */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FFE500932FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-dependencies" */;
+			productName = DependenciesMacros;
+		};
+		FFE500B52FB24C45005E0E31 /* PerceptionCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FFE500952FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-perception" */;
+			productName = PerceptionCore;
+		};
+		FFE500B62FB24C45005E0E31 /* ConcurrencyExtras */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FFE500972FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-concurrency-extras" */;
+			productName = ConcurrencyExtras;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

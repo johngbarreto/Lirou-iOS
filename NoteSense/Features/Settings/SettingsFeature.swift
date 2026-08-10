@@ -8,7 +8,6 @@ struct SettingsFeature {
   }
 
   enum Action: Equatable {
-    /// The Settings screen became visible — run one-time setup.
     case viewLoaded
   }
 
@@ -16,7 +15,7 @@ struct SettingsFeature {
     Reduce { state, action in
       switch action {
       case .viewLoaded:
-        state.statusMessage = "API key and preferences — Slice G"
+        state.statusMessage = "Phase 1 domain ready — Home and Setup come next"
         return .none
       }
     }

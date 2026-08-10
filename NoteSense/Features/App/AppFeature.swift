@@ -4,26 +4,16 @@ import ComposableArchitecture
 struct AppFeature {
   @ObservableState
   struct State: Equatable {
-    var selectedTab: Tab = .record
-    var recording = RecordingFeature.State()
-    var library = LibraryFeature.State()
+    var selectedTab: Tab = .settings
     var settings = SettingsFeature.State()
   }
 
   enum Action: Equatable {
     case tabSelected(Tab)
-    case recording(RecordingFeature.Action)
-    case library(LibraryFeature.Action)
     case settings(SettingsFeature.Action)
   }
 
   var body: some ReducerOf<Self> {
-    Scope(state: \.recording, action: \.recording) {
-      RecordingFeature()
-    }
-    Scope(state: \.library, action: \.library) {
-      LibraryFeature()
-    }
     Scope(state: \.settings, action: \.settings) {
       SettingsFeature()
     }
@@ -36,7 +26,5 @@ struct AppFeature {
 }
 
 enum Tab: String, CaseIterable, Hashable {
-  case record
-  case library
   case settings
 }

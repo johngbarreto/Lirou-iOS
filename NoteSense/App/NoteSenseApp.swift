@@ -1,10 +1,3 @@
-//
-//  NoteSenseApp.swift
-//  NoteSense
-//
-//  Created by João on 11/05/26.
-//
-
 import ComposableArchitecture
 import SwiftData
 import SwiftUI
@@ -36,13 +29,24 @@ struct NoteSenseApp: App {
   }
 
   private static func makeModelContainer() -> ModelContainer {
-    let schema = Schema([VoiceNote.self])
+    let schema = Schema([
+      MonthlyBudget.self,
+      BudgetCategory.self,
+      Expense.self,
+    ])
     let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
     do {
       return try ModelContainer(for: schema, configurations: [configuration])
     } catch {
-      fatalError("Could not create ModelContainer: \(error)")
+      // Greenfield learning app: wipe incompatible store and recreate.
+      let url = configuration.url
+      try? FileManager.default.removeItem(at: url)
+      do {
+        return try ModelContainer(for: schema, configurations: [configuration])
+      } catch {
+        fatalError("Could not create ModelContainer: \(error)")
+      }
     }
   }
 }

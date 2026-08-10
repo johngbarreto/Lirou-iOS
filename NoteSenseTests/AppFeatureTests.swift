@@ -5,17 +5,15 @@ import XCTest
 
 @MainActor
 final class AppFeatureTests: XCTestCase {
-  func testTabSelection() async {
+  func testDefaultTabIsSettings() {
+    XCTAssertEqual(AppFeature.State().selectedTab, .settings)
+  }
+
+  func testTabSelectionSettingsIsNoOpWhenAlreadySelected() async {
     let store = TestStore(initialState: AppFeature.State()) {
       AppFeature()
     }
 
-    await store.send(.tabSelected(.library)) {
-      $0.selectedTab = .library
-    }
-
-    await store.send(.tabSelected(.settings)) {
-      $0.selectedTab = .settings
-    }
+    await store.send(.tabSelected(.settings))
   }
 }

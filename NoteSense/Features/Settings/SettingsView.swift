@@ -10,9 +10,9 @@ struct SettingsView: View {
         Text(store.statusMessage)
           .foregroundStyle(.secondary)
       } header: {
-        Text("WaveNote")
+        Text("BudgetSense")
       } footer: {
-        Text("Local-first voice notes with live transcription and AI summaries.")
+        Text("Local-first budget companion. Configure income and category splits, then track spending.")
       }
     }
     .onAppear { store.send(.viewLoaded) }

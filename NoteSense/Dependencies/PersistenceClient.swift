@@ -4,79 +4,235 @@ import SwiftData
 
 @DependencyClient
 struct PersistenceClient: Sendable {
-  var fetchAll: @Sendable () async throws -> [VoiceNoteSummary] = { [] }
-  var save: @Sendable (VoiceNoteSummary) async throws -> Void
-  var delete: @Sendable (UUID) async throws -> Void
+  var fetchBudgetForMonth: @Sendable (_ containing: Date) async throws -> MonthlyBudgetSummary?
+  var createMonthlyBudget: @Sendable (CreateMonthlyBudgetRequest) async throws -> MonthlyBudgetSummary
+  var deleteMonthlyBudget: @Sendable (_ id: UUID) async throws -> Void
+  var fetchExpenses: @Sendable (_ categoryID: UUID) async throws -> [ExpenseSummary]
+  var addExpense: @Sendable (AddExpenseRequest) async throws -> ExpenseSummary
+  var deleteExpense: @Sendable (_ id: UUID) async throws -> Void
 }
 
 extension PersistenceClient: DependencyKey {
   static let liveValue = PersistenceClient()
   static let testValue = PersistenceClient()
-  static let previewValue = PersistenceClient(
-    fetchAll: {
-      [
-        VoiceNoteSummary(
-          id: UUID(),
-          createdAt: .now,
-          transcript: "Remember to follow up with the design team about WaveNote.",
-          summary: "Design team follow-up",
-          category: "Work",
-          audioFilePath: ""
-        ),
-        VoiceNoteSummary(
-          id: UUID(),
-          createdAt: .now.addingTimeInterval(-3600),
-          transcript: "Buy oat milk and coffee beans.",
-          summary: "Grocery list",
-          category: "Personal",
-          audioFilePath: ""
-        ),
-      ]
-    },
-    save: { _ in },
-    delete: { _ in }
-  )
+  static let previewValue = PersistenceClient()
 }
 
 extension PersistenceClient {
   static func live(container: ModelContainer) -> Self {
     PersistenceClient(
-      fetchAll: {
+      fetchBudgetForMonth: { date in
         try await MainActor.run {
-          let context = ModelContext(container)
-          let descriptor = FetchDescriptor<VoiceNote>(
-            sortBy: [SortDescriptor(\.createdAt, order: .reverse)]
+          let context = container.mainContext
+          let monthStart = BudgetAllocation.startOfMonth(for: date)
+          var descriptor = FetchDescriptor<MonthlyBudget>(
+            predicate: #Predicate { $0.monthStart == monthStart }
           )
-          return try context.fetch(descriptor).map(VoiceNoteSummary.init)
+          descriptor.fetchLimit = 1
+          guard let budget = try context.fetch(descriptor).first else { return nil }
+          return MonthlyBudgetSummary(budget: budget)
         }
       },
-      save: { summary in
+      createMonthlyBudget: { request in
         try await MainActor.run {
-          let context = ModelContext(container)
-          let note = VoiceNote(
-            id: summary.id,
-            createdAt: summary.createdAt,
-            transcript: summary.transcript,
-            summary: summary.summary,
-            category: summary.category,
-            audioFilePath: summary.audioFilePath
+          let context = container.mainContext
+          let monthStart = BudgetAllocation.startOfMonth(for: request.monthStart)
+          let split = request.split
+          let amounts = try BudgetAllocation.allocate(
+            incomeCents: request.incomeCents,
+            split: split
           )
-          context.insert(note)
+
+          var existingDescriptor = FetchDescriptor<MonthlyBudget>(
+            predicate: #Predicate { $0.monthStart == monthStart }
+          )
+          existingDescriptor.fetchLimit = 1
+          if try context.fetch(existingDescriptor).first != nil {
+            throw PersistenceError.budgetAlreadyExists(monthStart)
+          }
+
+          let budget = MonthlyBudget(
+            monthStart: monthStart,
+            incomeCents: request.incomeCents,
+            needsPercent: split.needsPercent,
+            wantsPercent: split.wantsPercent,
+            savingsPercent: split.savingsPercent,
+            currencyCode: request.currencyCode
+          )
+
+          let needs = BudgetCategory(
+            name: BudgetAllocation.needsName,
+            allocatedCents: amounts.needsCents,
+            sortOrder: 0,
+            monthlyBudget: budget
+          )
+          let wants = BudgetCategory(
+            name: BudgetAllocation.wantsName,
+            allocatedCents: amounts.wantsCents,
+            sortOrder: 1,
+            monthlyBudget: budget
+          )
+          let savings = BudgetCategory(
+            name: BudgetAllocation.savingsName,
+            allocatedCents: amounts.savingsCents,
+            sortOrder: 2,
+            monthlyBudget: budget
+          )
+
+          context.insert(budget)
+          context.insert(needs)
+          context.insert(wants)
+          context.insert(savings)
+          try context.save()
+          return MonthlyBudgetSummary(budget: budget)
+        }
+      },
+      deleteMonthlyBudget: { id in
+        try await MainActor.run {
+          let context = container.mainContext
+          let budgetID = id
+          let descriptor = FetchDescriptor<MonthlyBudget>(
+            predicate: #Predicate { $0.id == budgetID }
+          )
+          guard let budget = try context.fetch(descriptor).first else {
+            throw PersistenceError.budgetNotFound(id)
+          }
+          context.delete(budget)
           try context.save()
         }
       },
-      delete: { id in
+      fetchExpenses: { categoryID in
         try await MainActor.run {
-          let context = ModelContext(container)
-          var descriptor = FetchDescriptor<VoiceNote>(
-            predicate: #Predicate { $0.id == id }
+          let context = container.mainContext
+          let targetCategoryID = categoryID
+          let descriptor = FetchDescriptor<Expense>(
+            predicate: #Predicate { expense in
+              expense.category?.id == targetCategoryID
+            },
+            sortBy: [SortDescriptor(\.date, order: .reverse)]
           )
-          descriptor.fetchLimit = 1
-          guard let note = try context.fetch(descriptor).first else { return }
-          context.delete(note)
+          return try context.fetch(descriptor).compactMap(ExpenseSummary.init(expense:))
+        }
+      },
+      addExpense: { request in
+        try await MainActor.run {
+          let context = container.mainContext
+          guard request.amountCents > 0 else {
+            throw PersistenceError.invalidExpenseAmount
+          }
+
+          let categoryID = request.categoryID
+          let descriptor = FetchDescriptor<BudgetCategory>(
+            predicate: #Predicate { $0.id == categoryID }
+          )
+          guard let category = try context.fetch(descriptor).first else {
+            throw PersistenceError.categoryNotFound(request.categoryID)
+          }
+
+          let expense = Expense(
+            amountCents: request.amountCents,
+            date: request.date,
+            note: request.note,
+            source: request.source,
+            transcript: request.transcript,
+            category: category
+          )
+          context.insert(expense)
+          try context.save()
+          return ExpenseSummary(expense: expense)!
+        }
+      },
+      deleteExpense: { id in
+        try await MainActor.run {
+          let context = container.mainContext
+          let expenseID = id
+          let descriptor = FetchDescriptor<Expense>(
+            predicate: #Predicate { $0.id == expenseID }
+          )
+          guard let expense = try context.fetch(descriptor).first else {
+            throw PersistenceError.expenseNotFound(id)
+          }
+          context.delete(expense)
           try context.save()
         }
       }
+    )
+  }
+
+  static func inMemory() throws -> (client: PersistenceClient, container: ModelContainer) {
+    let schema = Schema([MonthlyBudget.self, BudgetCategory.self, Expense.self])
+    let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+    let container = try ModelContainer(for: schema, configurations: [configuration])
+    return (live(container: container), container)
+  }
+}
+
+enum PersistenceError: Error, Equatable, LocalizedError {
+  case budgetAlreadyExists(Date)
+  case budgetNotFound(UUID)
+  case categoryNotFound(UUID)
+  case expenseNotFound(UUID)
+  case invalidExpenseAmount
+
+  var errorDescription: String? {
+    switch self {
+    case .budgetAlreadyExists:
+      "A budget for this month already exists."
+    case .budgetNotFound:
+      "Monthly budget not found."
+    case .categoryNotFound:
+      "Budget category not found."
+    case .expenseNotFound:
+      "Expense not found."
+    case .invalidExpenseAmount:
+      "Expense amount must be greater than zero."
+    }
+  }
+}
+
+extension MonthlyBudgetSummary {
+  @MainActor
+  init(budget: MonthlyBudget) {
+    let sorted = budget.categories.sorted { $0.sortOrder < $1.sortOrder }
+    self.init(
+      id: budget.id,
+      monthStart: budget.monthStart,
+      incomeCents: budget.incomeCents,
+      needsPercent: budget.needsPercent,
+      wantsPercent: budget.wantsPercent,
+      savingsPercent: budget.savingsPercent,
+      currencyCode: budget.currencyCode,
+      categories: sorted.map(BudgetCategorySummary.init(category:))
+    )
+  }
+}
+
+extension BudgetCategorySummary {
+  @MainActor
+  init(category: BudgetCategory) {
+    self.init(
+      id: category.id,
+      name: category.name,
+      allocatedCents: category.allocatedCents,
+      sortOrder: category.sortOrder,
+      spentCents: category.spentCents
+    )
+  }
+}
+
+extension ExpenseSummary {
+  @MainActor
+  init?(expense: Expense) {
+    guard let categoryID = expense.category?.id else { return nil }
+    self.init(
+      id: expense.id,
+      categoryID: categoryID,
+      amountCents: expense.amountCents,
+      date: expense.date,
+      note: expense.note,
+      source: expense.source,
+      transcript: expense.transcript,
+      createdAt: expense.createdAt
     )
   }
 }
