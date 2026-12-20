@@ -1,6 +1,6 @@
-# BudgetSense — Product Plan
+# Lirou — Product Plan
 
-Working product name: **BudgetSense** (Xcode target may still be NoteSense until a later rename). Source of truth for pivoting from a voice-notes learning app into a local-first, voice-capable **budget companion**.
+Working product name: **Lirou**. The Xcode project, targets, and module use the same name. Source of truth for pivoting from a voice-notes learning app into a local-first, voice-capable **budget companion**.
 
 This document is planning only for remaining phases. Execute phase by phase; do not treat every section as in-scope for the next coding session.
 
@@ -152,13 +152,13 @@ Post-cleanup shell: Settings-only tab; `AudioRecorderClient` / `SpeechRecognizer
 
 | Area | Path / direction |
 |------|------------------|
-| App shell | [`AppFeature`](../NoteSense/Features/App/AppFeature.swift), [`AppView`](../NoteSense/App/AppView.swift) — grow tabs as features return |
-| Capture (later) | New expense capture feature (was Recording); keep [`AudioRecorderClient`](../NoteSense/Dependencies/AudioRecorderClient.swift) + [`SpeechRecognizerClient`](../NoteSense/Dependencies/SpeechRecognizerClient.swift) |
+| App shell | [`AppFeature`](../Lirou/Features/App/AppFeature.swift), [`AppView`](../Lirou/App/AppView.swift) — grow tabs as features return |
+| Capture (later) | New expense capture feature (was Recording); keep [`AudioRecorderClient`](../Lirou/Dependencies/AudioRecorderClient.swift) + [`SpeechRecognizerClient`](../Lirou/Dependencies/SpeechRecognizerClient.swift) |
 | Home (Phase 2) | New Home feature (category cards) |
 | Setup (Phase 3) | New **Setup / configure budget** screen: income + tweakable % + preview |
 | Category detail (Phase 2) | New feature: summary + expense log |
-| Settings | [`SettingsFeature`](../NoteSense/Features/Settings/) — income, re-open Setup, month reset, about (**BudgetSense**) |
-| Persistence | [`PersistenceClient`](../NoteSense/Dependencies/PersistenceClient.swift) — stub until Phase 1 rewrites around budget models |
+| Settings | [`SettingsFeature`](../Lirou/Features/Settings/) — income, re-open Setup, month reset, about (**Lirou**) |
+| Persistence | [`PersistenceClient`](../Lirou/Dependencies/PersistenceClient.swift) — stub until Phase 1 rewrites around budget models |
 
 ### Target navigation (evolve over phases)
 
@@ -186,7 +186,7 @@ Strip the voice-notes product so Phase 1 starts on a clean scaffold:
 
 - [x] Remove `VoiceNote` / `VoiceNoteSummary` and notes Persistence APIs
 - [x] Remove Recording and Library features + their unit tests
-- [x] Leave minimal TCA app shell (Settings) branded **BudgetSense**
+- [x] Leave minimal TCA app shell (Settings) branded **Lirou**
 - [x] Keep `AudioRecorderClient` and `SpeechRecognizerClient` for Phase 4
 - [x] Leave SwiftData empty / unwired until Phase 1 models
 
@@ -230,7 +230,7 @@ Strip the voice-notes product so Phase 1 starts on a clean scaffold:
 ### Phase 6 — Polish
 
 - [ ] Empty states, stronger progress visuals, accessibility
-- [ ] Rename Xcode project/target from NoteSense → BudgetSense (or final name) if still pending
+- [x] Rename Xcode project, targets, and module to Lirou
 - [ ] Update root [`README.md`](../README.md) to match the shipping product story
 - [ ] Trim any leftover transitional copy
 
@@ -265,8 +265,8 @@ Recorder and speech clients both touch the mic/session. Phase 4 may need a share
 
 | Decision | Lean default |
 |----------|----------------|
-| Working product name | **BudgetSense** (may change later) |
-| Xcode project rename | Deferred to Phase 6 (or when convenient); code/docs use BudgetSense in UI |
+| Working product name | **Lirou** |
+| Xcode project rename | Done. Project, targets, and module are Lirou |
 | Categories in Phases 1–3 | Needs / Wants / Savings with **user-tweaked** percentages |
 | Currency | Single locale currency formatting |
 | Mid-month income / % change | Explicit “re-apply from Setup” in Settings (do not silently rewrite history) |
