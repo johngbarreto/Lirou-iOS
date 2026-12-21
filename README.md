@@ -25,7 +25,7 @@ See [`docs/PRODUCT_PLAN.md`](docs/PRODUCT_PLAN.md) for vision, data model, and p
 2. Open `Lirou.xcodeproj` in Xcode
 3. Build and run
 
-Dependencies resolve via Swift Package Manager (TCA).
+Dependencies resolve via Swift Package Manager (TCA). Design tokens come from the generated local package at `../Lirou-Android/shared/SwiftPackage/Debug`. On a Mac, run `sh ./gradlew :shared:exportDebugSwiftPackage` in the Lirou-Android checkout before building if that folder is missing or the shared Kotlin changed.
 
 ## Running tests
 

@@ -20,6 +20,7 @@
 		FFBACCC42FBFB77D00268CA1 /* DependenciesMacros in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500B42FB24C45005E0E31 /* DependenciesMacros */; };
 		FFBACCC52FBFB77D00268CA1 /* PerceptionCore in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500B52FB24C45005E0E31 /* PerceptionCore */; };
 		FFBACCC62FBFB77D00268CA1 /* ConcurrencyExtras in Frameworks */ = {isa = PBXBuildFile; productRef = FFE500B62FB24C45005E0E31 /* ConcurrencyExtras */; };
+		FFA1B0032FC0DE000063EE03 /* LirouSharedLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = FFA1B0022FC0DE000063EE02 /* LirouSharedLibrary */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -76,6 +77,7 @@
 				FFBACCC52FBFB77D00268CA1 /* PerceptionCore in Frameworks */,
 				FFBACCC32FBFB77D00268CA1 /* IssueReporting in Frameworks */,
 				FFBACCC62FBFB77D00268CA1 /* ConcurrencyExtras in Frameworks */,
+				FFA1B0032FC0DE000063EE03 /* LirouSharedLibrary in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -149,6 +151,7 @@
 				FFE500B42FB24C45005E0E31 /* DependenciesMacros */,
 				FFE500B52FB24C45005E0E31 /* PerceptionCore */,
 				FFE500B62FB24C45005E0E31 /* ConcurrencyExtras */,
+				FFA1B0022FC0DE000063EE02 /* LirouSharedLibrary */,
 			);
 			productName = Lirou;
 			productReference = FFE500632FB24C43005E0E31 /* Lirou.app */;
@@ -238,6 +241,7 @@
 			mainGroup = FFE5005A2FB24C42005E0E31;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				FFA1B0012FC0DE000063EE01 /* XCLocalSwiftPackageReference "../Lirou-Android/shared/SwiftPackage/Debug" */,
 				FFE500902FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */,
 				FFE500932FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-dependencies" */,
 				FFE500942FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-case-paths" */,
@@ -631,6 +635,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		FFA1B0012FC0DE000063EE01 /* XCLocalSwiftPackageReference "../Lirou-Android/shared/SwiftPackage/Debug" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../Lirou-Android/shared/SwiftPackage/Debug";
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		FFE500902FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -683,6 +694,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		FFA1B0022FC0DE000063EE02 /* LirouSharedLibrary */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FFA1B0012FC0DE000063EE01 /* XCLocalSwiftPackageReference "../Lirou-Android/shared/SwiftPackage/Debug" */;
+			productName = LirouSharedLibrary;
+		};
 		FFE500912FB24C45005E0E31 /* ComposableArchitecture */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = FFE500902FB24C45005E0E31 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;

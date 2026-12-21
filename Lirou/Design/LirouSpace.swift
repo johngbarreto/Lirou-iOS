@@ -1,13 +1,14 @@
 import CoreGraphics
+import LirouShared
 
 enum LirouSpace {
-  static let xxs: CGFloat = 4
-  static let xs: CGFloat = 8
-  static let sm: CGFloat = 12
-  static let md: CGFloat = 16
-  static let lg: CGFloat = 24
-  static let xl: CGFloat = 32
+  static var xxs: CGFloat { CGFloat(design.LirouSpace.shared.xxs) }
+  static var xs: CGFloat { CGFloat(design.LirouSpace.shared.xs) }
+  static var sm: CGFloat { CGFloat(design.LirouSpace.shared.sm) }
+  static var md: CGFloat { CGFloat(design.LirouSpace.shared.md) }
+  static var lg: CGFloat { CGFloat(design.LirouSpace.shared.lg) }
+  static var xl: CGFloat { CGFloat(design.LirouSpace.shared.xl) }
 
-  static let radiusControl: CGFloat = 14
-  static let radiusCard: CGFloat = 22
+  static var radiusControl: CGFloat { CGFloat(design.LirouSpace.shared.radiusControl) }
+  static var radiusCard: CGFloat { CGFloat(design.LirouSpace.shared.radiusCard) }
 }
