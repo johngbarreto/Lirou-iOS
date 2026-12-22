@@ -85,6 +85,7 @@ struct LirouCard<Content: View>: View {
 struct LirouScreen<Content: View>: View {
   let title: String
   var onAction: (() -> Void)? = nil
+  @Environment(\.lirouTabBarHeight) private var measuredTabBarHeight
   @ViewBuilder var content: () -> Content
 
   var body: some View {
@@ -102,6 +103,7 @@ struct LirouScreen<Content: View>: View {
       .padding(.top, LirouSpace.sm)
       .padding(.bottom, LirouSpace.md)
       content()
+        .padding(.bottom, measuredTabBarHeight)
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     .background(LirouColor.paper)
@@ -468,6 +470,17 @@ struct LirouConfirm: View {
       .background(LirouColor.paperRaised, in: RoundedRectangle(cornerRadius: LirouSpace.radiusCard, style: .continuous))
       .padding(LirouSpace.lg)
     }
+  }
+}
+
+private struct LirouTabBarHeightKey: EnvironmentKey {
+  static let defaultValue: CGFloat = 0
+}
+
+extension EnvironmentValues {
+  var lirouTabBarHeight: CGFloat {
+    get { self[LirouTabBarHeightKey.self] }
+    set { self[LirouTabBarHeightKey.self] = newValue }
   }
 }
 

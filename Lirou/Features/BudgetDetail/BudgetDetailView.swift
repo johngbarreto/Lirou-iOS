@@ -4,6 +4,7 @@ import SwiftUI
 struct BudgetDetailView: View {
   @Bindable var store: StoreOf<BudgetDetailFeature>
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.lirouTabBarHeight) private var tabBarHeight
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
@@ -56,6 +57,7 @@ struct BudgetDetailView: View {
         .padding(.horizontal, LirouSpace.lg)
         .padding(.bottom, LirouSpace.lg)
       }
+      .padding(.bottom, tabBarHeight)
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     .background(LirouColor.paper)

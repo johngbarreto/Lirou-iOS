@@ -3,6 +3,7 @@ import SwiftUI
 
 struct AppView: View {
   @Bindable var store: StoreOf<AppFeature>
+  @State private var tabBarHeight: CGFloat = 0
 
   var body: some View {
     ZStack {
@@ -19,9 +20,15 @@ struct AppView: View {
         SettingsView(store: store.scope(state: \.settings, action: \.settings))
       }
     }
+    .environment(\.lirouTabBarHeight, tabBarHeight)
     .background(LirouColor.paper)
     .safeAreaInset(edge: .bottom, spacing: 0) {
       LirouTabBar(selection: store.selectedTab) { store.send(.tabSelected($0)) }
+        .onGeometryChange(for: CGFloat.self) { proxy in
+          proxy.size.height
+        } action: { height in
+          tabBarHeight = height
+        }
     }
     .preferredColorScheme(.light)
   }
